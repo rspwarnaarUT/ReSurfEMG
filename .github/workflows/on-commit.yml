@@ -14,10 +14,10 @@ jobs:
         os: ['ubuntu-latest']
         python-version: ['3.12']
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           submodules: recursive
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
           python-version: 3.12
       - run: python3 -m venv .venv
@@ -27,7 +27,7 @@ jobs:
       - run: ls -la
       - run: cat coverage.xml
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v6
         with:
           files: coverage.xml
           flags: unittests
@@ -41,11 +41,11 @@ jobs:
     if: |
       github.ref == 'refs/heads/main'
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           fetch-depth: 0
           submodules: recursive
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
           python-version: 3.12
       - run: python3 -m venv .venv
@@ -54,7 +54,7 @@ jobs:
       - run: .venv/bin/python setup.py apidoc
       - run: .venv/bin/python setup.py build_sphinx -W
       - name: Publish Docs to Pages
-        uses: JamesIves/github-pages-deploy-action@164583b9e44b4fc5910e78feb607ea7c98d3c7b9
+        uses: JamesIves/github-pages-deploy-action@d92aa235d04922e8f08b40ce78cc5442fcfbfa2f
         with:
           branch: gh-pages
           folder: build/sphinx/html
@@ -73,7 +73,7 @@ jobs:
   # Markdown: 
   #   runs-on: ubuntu-latest
   #   steps:
-  #   - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+  #   - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
   #   - uses: gaurav-nelson/github-action-markdown-link-check@v1
   #     with:
   #       config-file: '.github/workflows/mlc-config.json'
